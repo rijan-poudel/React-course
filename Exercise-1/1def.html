@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1def</title>
+</head>
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+        const socks = 10;
+        const tShirts = 8;
+        const shippingCost = 5;
+        let productCost = socks + 2 * tShirts + shippingCost;
+        console.log(productCost);
+        let total = productCost + shippingCost + 10;
+        console.log(total);
+        const container = document.querySelector('.js-container');
+        const para = (
+        <div>
+            <p>productCost: ${productCost}</p>
+            <p>shippingCost: ${shippingCost}</p>
+            <p>total: ${total}</p>
+            <button>Place your order</button>
+        </div>
+    )
+        ReactDOM.createRoot(container).render(para);
+    </script>
+</body>
+</html>

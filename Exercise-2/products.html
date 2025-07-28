@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Products</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector(".js-container");
+      function ProductDetails({
+        product_name,
+        product_price,
+        discount_price,
+        imageSrc,
+      }) {
+        return (
+          // use of ternary operator
+          <>
+            <img src={imageSrc} alt="" width='100px'/>
+            <p>{product_name}</p>
+            {discount_price ? (
+              <>
+                <p>
+                  Price:<del> ${product_price}</del>
+                </p>
+                <p>
+                  Discounted Price: $
+                  {(product_price - discount_price).toFixed(2)}{" "}
+                </p>
+              </>
+            ) : (
+              <p>Price: ${product_price}</p>
+            )}
+            <button>Add to Cart</button>
+            <hr />
+          </>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ProductDetails
+              product_name="Cotton Socks"
+              product_price="10.90"
+              discount_price="10"
+              imageSrc="cotton-socks.png"
+            />
+            <ProductDetails
+              product_name="Tennis balls"
+              product_price="6"
+              discount_price="0.1"
+              imageSrc="tennis-balls.png"
+            />
+            <ProductDetails
+              product_name="Plain T-shirt"
+              product_price="7.99"
+              imageSrc="plain-t-shirt.png"
+            />
+          </>
+        );
+      }
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
